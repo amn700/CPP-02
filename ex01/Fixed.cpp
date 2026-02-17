@@ -2,16 +2,47 @@
 
 int const Fixed :: fract = 8;
 
+Fixed :: Fixed(void)
+{
+    fixed_point = 0;
+    std::cout << "Default constructor called\n";
+}
+
+Fixed :: Fixed(const Fixed &obj)
+{
+    fixed_point = obj.fixed_point;
+    std::cout << "Copy constructor called\n";
+}
+
+Fixed& Fixed ::operator=(const Fixed& obj)
+{
+    std::cout << "Copy assignment operator called\n";
+    if (&obj != this)
+        this->fixed_point = obj.fixed_point;
+    return *this;
+}
+
+std::ostream& operator<<(std::ostream& out, const Fixed& obj)
+{
+    out << obj.toFloat();
+    return out;
+}
+
+Fixed :: ~Fixed(void)
+{
+    std::cout << "Destructor called\n";
+}
+
 Fixed :: Fixed(const int n)
 {
-    std::cout << "Int constructor called\n";
     fixed_point = n * pow(2, fract);
+    std::cout << "Int constructor called\n";
 }
 
 Fixed :: Fixed(const float n)
 {
-    std::cout << "Float constructor called\n";
     fixed_point = roundf(n * pow(2, fract));
+    std::cout << "Float constructor called\n";
 }
 
 float Fixed :: toFloat( void ) const
@@ -24,12 +55,6 @@ int Fixed ::  toInt( void ) const
     return fixed_point / pow(2, fract);
 }
 
-std::ostream& operator<<(std::ostream& out, const Fixed& obj)
-{
-    out << obj.toFloat();
-    return out;
-}
-
 int Fixed ::getRawBits(void)const
 {
     std::cout << "getRawBits member function called\n";
@@ -38,31 +63,6 @@ int Fixed ::getRawBits(void)const
 
 void Fixed ::setRawBits(int n)
 {
+    std::cout << "setRawBits member function called" << std::endl;
     fixed_point = n;
-}
-
-Fixed :: Fixed(void)
-{
-    std::cout << "Default constructor called\n";
-    fixed_point = 0;
-}
-
-Fixed :: ~Fixed(void)
-{
-    std::cout << "Destructor called\n";
-}
-
-Fixed :: Fixed(const Fixed &obj)
-{
-    std::cout << "Copy constructor called\n";
-    this->fixed_point = obj.getRawBits();
-}
-
-Fixed& Fixed ::operator=(const Fixed& obj)
-{
-    std::cout << "Copy assignment operator called\n";
-    if (&obj == this)
-        return *this;
-    this->fixed_point = obj.getRawBits();
-    return *this;
 }
