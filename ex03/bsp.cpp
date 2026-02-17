@@ -18,7 +18,7 @@ float area(Point a, Point b, Point c)
     float term3 = cx * (ay - by);
     
     float sum = term1 + term2 + term3;
-    float area = abs(sum) / 2.0f;
+    float area = std::abs(sum) / 2.0f;
     
     return area;
 }
